@@ -1,0 +1,45 @@
+<section class="narrow">
+  <h1>Your bag</h1>
+  {% if cart.empty? %}
+    <p>Your bag is empty.</p>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for line in cart.items %}
+        <div class="cart-line">
+          {% if line.image %}{{ line.image | image_url: width: 200 | image_tag: loading: 'lazy' }}{% endif %}
+          <div>
+            <a href="{{ line.url }}">{{ line.product.title | escape }}</a>
+            {% unless line.product.has_only_default_variant %}
+              <p>{{ line.variant.title | escape }}</p>
+            {% endunless %}
+            {% for discount in line.line_level_discount_allocations %}
+              <p>{{ discount.discount_application.title | escape }} −{{ discount.amount | money }}</p>
+            {% endfor %}
+            <a class="under" href="{{ line.url_to_remove }}">Remove</a>
+          </div>
+          <label
+            >Qty<input
+              type="number"
+              name="updates[]"
+              min="0"
+              value="{{ line.quantity }}"
+              aria-label="Quantity for {{ line.title | escape }}"
+          ></label>
+          <span>{{ line.final_line_price | money }}</span>
+        </div>
+      {% endfor %}
+      {% for discount in cart.cart_level_discount_applications %}
+        <p>{{ discount.title | escape }} −{{ discount.total_allocated_amount | money }}</p>
+      {% endfor %}
+      <p class="split">
+        Subtotal <strong>{{ cart.total_price | money_with_currency }}</strong>
+      </p>
+      <label
+        >Gift message or order note<textarea name="note">{{ cart.note | escape }}</textarea>
+      </label>
+      <button class="under" type="submit" name="update">Update bag</button>
+      <button class="cta" type="submit" name="checkout">Checkout</button>
+    </form>
+  {% endif %}
+  <a class="under" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+</section>

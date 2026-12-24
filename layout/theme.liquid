@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {{ page_title | escape }}
+      {% unless page_title contains shop.name %} · {{ shop.name | escape }}{% endunless %}
+    </title>
+    <link rel="canonical" href="{{ canonical_url }}">
+    {% assign summary = page_description
+      | default: shop.description
+      | default: 'Handmade wickless candles and wax squares from Toledo, Ohio.'
+    %}
+    <meta name="description" content="{{ summary | strip_html | escape }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:description" content="{{ summary | strip_html | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:type" content="{% if product %}product{% else %}website{% endif %}">
+    {% assign share = page_image | default: settings.cover %}
+    {% if share %}<meta property="og:image" content="https:{{ share | image_url: width: 1200 }}">{% endif %}
+    {% if settings.favicon -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 48 }}">
+    {%- else -%}
+      <link rel="icon" href="{{ 'dress.svg' | asset_url }}">
+    {%- endif %}
+    {{ content_for_header }}
+    {{ 'store.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root{--wine:{{ settings.wine | default: '#641c2a' }}}
+    </style>
+    <script src="{{ 'store.js' | asset_url }}" defer></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">{{ 'general.skip' | t }}</a>
+    {% assign story_url = settings.story.url | default: '#founder' %}
+    {% unless settings.story %}{% assign story_url = routes.root_url | append: '#founder' %}{% endunless %}
+    <header>
+      <nav>
+        <button data-open="menu" class="mobile" aria-label="Menu">☰</button>
+        <a class="desktop" href="{{ routes.all_products_collection_url }}">Shop</a>
+        <button class="desktop" data-open="finder">Scent finder</button>
+        <a class="desktop" href="{{ story_url }}">Our story</a>
+      </nav>
+      <a href="{{ routes.root_url }}" class="brand">Black Dress<small>Candle Co.</small></a>
+      <nav>
+        <a aria-label="Search" href="{{ routes.search_url }}">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6"/>
+          </svg>
+        </a>
+        <button class="desktop" data-open="saved" aria-label="Favorites">♡</button>
+        <a href="{{ routes.cart_url }}" aria-label="Shopping bag, {{ cart.item_count }} items">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7H20L21 22H3ZM8 10V6a4 4 0 0 1 8 0v4"/>
+          </svg>
+          {{ cart.item_count -}}
+        </a>
+      </nav>
+    </header>
+    <main id="main">{{ content_for_layout }}</main>
+    <footer>
+      <a href="{{ routes.root_url }}" class="brand">Black Dress<small>Candle Co.</small></a>
+      <div>
+        <a href="{{ routes.all_products_collection_url }}">All fragrances</a><a href="{{ story_url }}">Our story</a
+        ><a href="{{ routes.root_url }}#care">Candle care</a>
+        {% if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}">Account &amp; orders</a>
+        {%- endif %}
+      </div>
+      <div>
+        <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a
+        ><a href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}">
+          {{- settings.phone | escape -}}</a
+        ><a href="https://www.facebook.com/p/Black-Dress-Candle-Co-61555888144896/">Facebook</a>
+      </div>
+      <div>
+        {% for policy in shop.policies -%}
+          {%- if policy.body != blank -%}
+            <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+          {%- endif -%}
+        {%- endfor %}
+      </div>
+    </footer>
+    <dialog id="menu" aria-label="Navigation">
+      <button data-close aria-label="Close">×</button> <a href="{{ routes.all_products_collection_url }}">Shop</a
+      ><button data-open="finder">Scent finder</button><button data-open="saved">Favorites</button
+      ><a href="{{ story_url }}">Our story</a><a href="{{ routes.root_url }}#care">Candle care</a>
+    </dialog>
+    <dialog id="saved" aria-label="Favorites">
+      <button data-close aria-label="Close">×</button>
+      <h2>Favorites</h2>
+      <div id="saved-items"></div>
+    </dialog>
+    <dialog id="finder" aria-label="Scent finder">
+      <button data-close aria-label="Close">×</button>
+      <h2>What feels like home?</h2>
+      {% assign moods = 'Fruity|A bowl of ripe peaches,Floral|A garden in bloom,Soothing|A quiet lavender bath,Woody|A cedar-lined study,Sweet|A pie in the oven,Fresh|Sun-dried linens'
+        | split: ','
+      %}
+      {% for mood in moods -%}
+        {%- assign pair = mood | split: '|' -%}
+        <a href="{{ routes.all_products_collection_url }}/{{ pair.first | handleize }}">
+          {{- pair.last }}
+          <i>{{ pair.first }}</i></a
+        >
+      {%- endfor %}
+    </dialog>
+  </body>
+</html>

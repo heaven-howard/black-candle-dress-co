@@ -1,0 +1,28 @@
+<section class="wrap">
+  <div class="split">
+    <h1>
+      {% if current_tags -%}
+        {{- current_tags | join: ', ' | escape -}}
+      {%- elsif collection.handle == 'all' -%}
+        All fragrances
+      {%- else -%}
+        {{- collection.title | escape -}}
+      {%- endif %}
+    </h1>
+    <button class="under" data-open="finder">Scent finder</button>
+  </div>
+  {% if current_tags -%}
+    <a class="under" href="{{ collection.url }}">Clear filter</a>
+  {%- endif %}
+  {{ collection.description }}
+  {% paginate collection.products by 24 %}
+    <div class="grid">
+      {% for item in collection.products -%}
+        {%- render 'card', item: item -%}
+      {%- else %}
+        <p>No matches right now. <a class="under" href="{{ routes.search_url }}">Search by name</a></p>
+      {% endfor %}
+    </div>
+    {{ paginate | default_pagination }}
+  {% endpaginate %}
+</section>

@@ -1,0 +1,10 @@
+<section class="narrow">
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.id == settings.story.id and settings.portrait -%}
+    {{- settings.portrait | image_url: width: 1100 | image_tag -}}
+  {%- endif %}
+  {{ page.content }}
+  {% if page.id == settings.story.id -%}
+    <a class="cta" href="{{ routes.all_products_collection_url }}">Explore the collection</a>
+  {%- endif %}
+</section>

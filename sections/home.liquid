@@ -1,0 +1,96 @@
+<section class="campaign">
+  {% if settings.cover -%}
+    {{-
+      settings.cover
+      | image_url: width: 2400
+      | image_tag: widths: '800,1200,1800,2400', sizes: '100vw', fetchpriority: 'high', alt: ''
+    }}
+  {% elsif request.design_mode -%}
+    <img src="{{ 'hero.webp' | asset_url }}" width="2022" height="778" alt=""
+    ><small class="proof">Concept image · Replace before launch</small>
+  {%- endif %}
+  <div>
+    <span class="kicker">Handmade in Toledo, Ohio</span>
+    <h1>
+      {{ section.settings.title | escape -}}
+      <br>
+      <i>{{ section.settings.subtitle | escape }}</i>
+    </h1>
+    <p>
+      Wickless candles and wax squares, made by hand<br class="desktop">
+      in our family’s Toledo workshop.
+    </p>
+    <a class="cta" href="{{ routes.all_products_collection_url }}">Shop the collection</a>
+  </div>
+</section>
+{% assign showcase = section.settings.collection | default: collections.all %}
+{% if showcase.products_count > 0 %}
+  <section class="wrap">
+    <div class="split">
+      <h2>Signature scents</h2>
+      <a class="under" href="{{ routes.all_products_collection_url }}">View all scents</a>
+    </div>
+    <div class="grid">
+      {% for item in showcase.products limit: 4 -%}
+        {%- render 'card', item: item -%}
+      {%- endfor %}
+    </div>
+  </section>
+{% endif %}
+<section id="founder" class="editorial">
+  <div>
+    <span class="kicker">Black Dress Candle Co.</span>
+    <h2>
+      From our family<br>
+      in <i>Toledo, Ohio.</i>
+    </h2>
+    <p>
+      For some of us, home smells like banana bread still warm from the oven. For others, it’s the clean cotton scent of
+      sheets fresh off the line.
+    </p>
+    <p>
+      Our family makes wickless candles and wax squares by hand. We’d love to help you find the scent that brings you
+      home.
+    </p>
+    {% if settings.story -%}
+      <a class="under" href="{{ settings.story.url }}">Meet the founder</a>
+    {%- else -%}
+      <button class="under" data-open="finder">Find your scent</button>
+    {%- endif %}
+  </div>
+  {% if settings.portrait -%}
+    {{- settings.portrait | image_url: width: 1200 | image_tag: loading: 'lazy' -}}
+  {%- else %}
+    <div class="monogram"><i>Black Dress</i><small>Toledo, Ohio</small></div>
+  {% endif %}
+</section>
+<section id="care" class="narrow">
+  <h2>Before you warm</h2>
+  <details>
+    <summary>What is a wickless candle?</summary>
+    <p>
+      A warmer heats the wax to release fragrance. There’s no wick to light. Choose a warmer that’s designed for the
+      candle’s container and follow its instructions.
+    </p>
+  </details>
+  <details>
+    <summary>Which scents come in wax squares?</summary>
+    <p>Contact us for the current selection of one-ounce wax squares.</p>
+    <a class="under" href="mailto:{{ settings.email | escape }}?subject=Wax%20squares">Ask about wax squares</a>
+  </details>
+  <details>
+    <summary>Can you help me choose a gift?</summary>
+    <p>Start with a room, a memory or a fragrance they love.</p>
+    <button class="under" data-open="finder">Try the scent finder</button>
+  </details>
+</section>
+{% schema %}
+{
+  "name": "Storefront",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Headline", "default": "All the scent." },
+    { "type": "text", "id": "subtitle", "label": "Second line", "default": "No open flame." },
+    { "type": "collection", "id": "collection", "label": "Featured collection" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+{% assign chosen = product.selected_or_first_available_variant %}
+<section class="wrap product">
+  <div>
+    {% if product.featured_image %}
+      {{
+        product.featured_image
+        | image_url: width: 1500
+        | image_tag:
+          widths: '480,800,1200,1500',
+          sizes: '(max-width:760px) 90vw, 48vw',
+          fetchpriority: 'high',
+          id: 'main-photo'
+      }}
+      {% if product.images.size > 1 %}
+        <div class="thumbs">
+          {% for photo in product.images -%}
+            <button data-photo="{{ photo | image_url: width: 1400 }}" aria-label="Product photo {{ forloop.index }}">
+              {{ photo | image_url: width: 180 | image_tag: loading: 'lazy' }}
+            </button>
+          {%- endfor %}
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="placeholder">{{ product.title | escape }}</div>
+    {% endif %}
+  </div>
+  <div>
+    <a class="kicker" href="{{ routes.all_products_collection_url }}">All fragrances</a>
+    <h1>{{ product.title | escape }}</h1>
+    {% if product.metafields.custom.notes %}
+      <h3>{{ product.metafields.custom.notes.value | escape }}</h3>
+    {% endif %}
+    <p id="price" aria-live="polite">{{ chosen.price | money_with_currency }}</p>
+    {{ product.description }}
+    {% form 'product', product %}
+      {{ form.errors | default_errors }}
+      <label
+        {% if product.has_only_default_variant %}
+          hidden
+        {% endif %}
+        >Choose an option
+        <select name="id" id="variant">
+          {% for variant in product.variants %}
+            <option
+              value="{{ variant.id }}"
+              data-price="{{ variant.price | money_with_currency | escape }}"
+              data-available="{{ variant.available }}"
+              {% if variant.featured_image %}
+                data-image="{{ variant.featured_image | image_url: width: 1400 }}"
+              {% endif %}
+              {% if variant == chosen %}
+                selected
+              {% endif %}
+            >
+              {{ variant.title | escape -}}
+              {%- unless variant.available %} — Sold out{% endunless %}
+            </option>
+          {% endfor %}
+        </select></label
+      >
+      <label>Quantity<input type="number" name="quantity" min="1" value="1" required></label>
+      <button
+        class="cta"
+        id="add"
+        type="submit"
+        {% unless chosen.available %}
+          disabled
+        {% endunless %}
+      >
+        {% if chosen.available %}Add to bag{% else %}Sold out{% endif %}
+      </button>
+    {% endform %}
+    <button
+      class="under"
+      data-save="{{ product.url | escape }}"
+      data-title="{{ product.title | escape }}"
+      aria-pressed="false"
+    >
+      Save to favorites
+    </button>
+    <p><a class="under" href="{{ routes.root_url }}#care">Candle care</a></p>
+    {% for block in section.blocks -%}
+      {%- render block -%}
+    {%- endfor %}
+  </div>
+</section>
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+{% schema %}{"name":"Product details","blocks":[{"type":"@app"}]}{% endschema %}

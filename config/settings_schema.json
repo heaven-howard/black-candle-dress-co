@@ -1,0 +1,54 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Black Dress",
+    "theme_version": "1.0.0",
+    "theme_author": "Black Dress Candle Co.",
+    "theme_documentation_url": "https://github.com/heaven-howard/black-candle-dress-co/tree/shopify-theme",
+    "theme_support_url": "https://github.com/heaven-howard/black-candle-dress-co/issues"
+  },
+  {
+    "name": "Store details",
+    "settings": [
+      {
+        "type": "text",
+        "id": "email",
+        "label": "Public email",
+        "default": "hifromblackdresscandleco@gmail.com"
+      },
+      {
+        "type": "text",
+        "id": "phone",
+        "label": "Business phone",
+        "default": "(419) 213-0534"
+      },
+      {
+        "type": "page",
+        "id": "story",
+        "label": "Meet the founder page"
+      },
+      {
+        "type": "image_picker",
+        "id": "portrait",
+        "label": "Founder portrait"
+      },
+      {
+        "type": "image_picker",
+        "id": "cover",
+        "label": "Campaign photograph",
+        "info": "Choose an approved wide image before launch. A concept image appears only in the editor."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Custom favicon"
+      },
+      {
+        "type": "color",
+        "id": "wine",
+        "label": "Accent",
+        "default": "#641c2a"
+      }
+    ]
+  }
+]
