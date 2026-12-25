@@ -718,3 +718,15 @@ header nav a { justify-content: center; }
 .occasions { grid-template-columns: 1fr; }
 .contact-direct { margin: 24px 0 32px; }
 .contact-direct a { display: block; width: fit-content; margin: 8px 0; }
+
+/* Center the off-center desktop still life in the mobile hero crop. */
+@media (max-width: 700px) {
+  .campaign:has(img) { overflow: hidden; }
+  .campaign img {
+    width: 166%;
+    max-width: none;
+    left: -66%;
+    right: auto;
+    object-position: center;
+  }
+}
