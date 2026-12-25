@@ -6,7 +6,7 @@
       | image_tag: widths: '800,1200,1800,2400', sizes: '100vw', fetchpriority: 'high', alt: ''
     }}
   {% else -%}
-    {% assign banner = images['heavenly-blossoms.webp'] %}
+    {% assign banner = images['heavenly-pie-scene.webp'] %}
     {% if banner %}
       {{ banner | image_url: width: 2022 | image_tag: widths: '900,1300,1600,2022', sizes: '100vw', fetchpriority: 'high' }}
     {% endif %}
