@@ -3,7 +3,6 @@
   {{ page.content }}
   <div class="contact-direct">
     <a class="under" href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>
-    <a class="under" href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}">{{ settings.phone | escape }}</a>
   </div>
   {% form 'contact', id: 'ContactUsForm' %}
     {% if form.posted_successfully? %}

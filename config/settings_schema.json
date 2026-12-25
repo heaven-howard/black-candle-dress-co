@@ -17,12 +17,6 @@
         "default": "hifromblackdresscandleco@gmail.com"
       },
       {
-        "type": "text",
-        "id": "phone",
-        "label": "Business phone",
-        "default": "(419) 213-0534"
-      },
-      {
         "type": "page",
         "id": "story",
         "label": "Meet the founder page"
