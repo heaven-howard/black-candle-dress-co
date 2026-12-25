@@ -2,8 +2,9 @@
   "updated": "2026-12-25",
   "note": "Shopify product media is managed in the Shopify admin. These assets are backups; the active storefront uses Shopify CDN images. Generated product photographs represent wickless tins, not wax squares.",
   "banner": {
-    "shopifyFile": "heavenly-burgundy-wide.png",
-    "backup": "assets/heavenly-burgundy-wide.jpg"
+    "shopifyFile": "heavenly-burgundy-natural.png",
+    "backup": "assets/heavenly-burgundy-natural.jpg",
+    "previousShopifyFile": "heavenly-burgundy-wide.png"
   },
   "products": [
     {
