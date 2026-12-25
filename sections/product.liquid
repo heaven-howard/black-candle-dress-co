@@ -31,7 +31,11 @@
       <p class="scent-name">{{ product.metafields.custom.notes.value | escape }}</p>
     {% endif %}
     <p id="price" aria-live="polite">{{ chosen.price | money_with_currency }}</p>
-    {{ product.description }}
+    {% assign tin_copy = "Handmade wickless candle tin from Toledo, Ohio. Use with a compatible warmer." %}
+    {% assign square_copy = "Handmade wax square from Toledo, Ohio. Use with a compatible wax warmer." %}
+    {% assign format = chosen.title | downcase %}
+    {% capture format_copy %}<span id="format-description" aria-live="polite" data-tin-copy="{{ tin_copy | escape }}" data-square-copy="{{ square_copy | escape }}">{% if format == "wax square" %}{{ square_copy }}{% else %}{{ tin_copy }}{% endif %}</span>{% endcapture %}
+    {{ product.description | replace: tin_copy, format_copy }}
     {% form 'product', product %}
       {{ form.errors | default_errors }}
       <label
@@ -45,6 +49,7 @@
               value="{{ variant.id }}"
               data-price="{{ variant.price | money_with_currency | escape }}"
               data-available="{{ variant.available }}"
+              data-format="{{ variant.title | downcase | escape }}"
               {% if variant.featured_image %}
                 data-alt="{{ variant.featured_image.alt | default: product.title | escape }}" data-image="{{ variant.featured_image | image_url: width: 1400 }}"
               {% endif %}
