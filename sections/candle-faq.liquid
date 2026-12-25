@@ -3,7 +3,7 @@
   <div class="candle-faq__items">
     {% for block in section.blocks %}
       <details {{ block.shopify_attributes }}>
-        <summary>{{ block.settings.question | escape }}<span aria-hidden="true" class="candle-faq__plus"></span></summary>
+        <summary>{{ block.settings.question | escape }}</summary>
         <div class="candle-faq__answer">{{ block.settings.answer }}</div>
       </details>
     {% endfor %}
@@ -13,22 +13,47 @@
   </div>
 </section>
 {% stylesheet %}
-  .candle-faq { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 76px); border-top: 1px solid var(--line); }
-  .candle-faq h2 { font-size: clamp(32px, 4vw, 58px); margin: 0; }
-  .candle-faq details { border-bottom: 1px solid var(--line); }
+  .wrap.candle-faq {
+    display: block;
+    padding-block: clamp(38px, 5vw, 72px);
+    border-top: 1px solid var(--line);
+  }
+  .candle-faq h2 {
+    margin: 0 auto clamp(24px, 3vw, 36px);
+    text-align: center;
+    font-size: clamp(30px, 3.5vw, 44px);
+    line-height: 1.15;
+  }
+  .candle-faq__items { width: 100%; max-width: 760px; margin-inline: auto; }
+  .candle-faq details { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line); }
   .candle-faq details:first-child { border-top: 1px solid var(--line); }
-  .candle-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 0; cursor: pointer; list-style: none; font-size: 17px; font-weight: 600; min-height: 48px; }
+  .candle-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 0;
+    min-height: 52px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
   .candle-faq summary::-webkit-details-marker { display: none; }
-  .candle-faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-  .candle-faq__plus { flex: 0 0 18px; width: 18px; height: 18px; position: relative; }
-  .candle-faq__plus::before, .candle-faq__plus::after { content: ""; position: absolute; background: currentColor; top: 8px; left: 2px; width: 14px; height: 2px; }
-  .candle-faq__plus::after { transform: rotate(90deg); }
-  .candle-faq details[open] .candle-faq__plus::after { display: none; }
-  .candle-faq__answer { max-width: 65ch; padding: 0 24px 14px 0; }
+  .candle-faq summary::marker { content: ""; }
+  .candle-faq summary::after { content: "+"; flex: 0 0 24px; margin-left: auto; text-align: center; font-size: 22px; line-height: 1; font-weight: 400; position: static; }
+  .candle-faq details[open] summary::after { content: "−"; }
+  .candle-faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .candle-faq__answer { max-width: 65ch; padding: 0 24px 16px 0; line-height: 1.6; }
   .candle-faq__answer p { margin: 0 0 8px; }
-  .candle-faq__safety { font-size: 14px; }
-  .candle-faq__safety p { margin: 16px 0 0; }
-  @media (max-width: 700px) { .candle-faq { grid-template-columns: 1fr; gap: 18px; } }
+  .candle-faq__safety { font-size: 13px; line-height: 1.55; }
+  .candle-faq__safety p { margin: 18px 0 0; }
+  @media (max-width: 700px) {
+    .candle-faq summary { font-size: 15px; padding-block: 13px; }
+    .candle-faq__answer { padding-right: 8px; }
+  }
 {% endstylesheet %}
 {% schema %}
 {

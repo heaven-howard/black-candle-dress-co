@@ -21,33 +21,17 @@
             "answer": "<p>Remove the lid and place the tin on a candle warmer designed for metal candle tins. Follow the warmer’s instructions. After each use, switch off the warmer, allow the tin and wax to cool completely, then replace the lid to help preserve the fragrance.</p>"
           }
         },
-        "wax_square": {
-          "type": "question",
-          "settings": {
-            "question": "How do I use a wax square?",
-            "answer": "<p>Place one wax square in the dish of a compatible electric wax melt warmer. Let the wax melt to release its fragrance. When the scent fades, switch off the warmer, let it cool and remove the wax as directed by the manufacturer.</p>"
-          }
-        },
         "reuse_wax": {
           "type": "question",
           "settings": {
             "question": "Can I reuse the wax?",
             "answer": "<p>Yes. Let the wax cool and solidify between uses, then warm it again until the fragrance fades. Never pour melted wax down a drain.</p>"
           }
-        },
-        "fragrance_life": {
-          "type": "question",
-          "settings": {
-            "question": "How long does a wickless candle last?",
-            "answer": "<p>Our wickless candles can last about 4–6 weeks when covered between uses. Actual fragrance life depends on how often and how long you warm your candle.</p>"
-          }
         }
       },
       "block_order": [
         "why_wickless",
         "warm_tin",
-        "fragrance_life",
-        "wax_square",
         "reuse_wax"
       ],
       "settings": {
