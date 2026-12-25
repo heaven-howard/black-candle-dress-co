@@ -6,8 +6,10 @@
       | image_tag: widths: '800,1200,1800,2400', sizes: '100vw', fetchpriority: 'high', alt: ''
     }}
   {% else -%}
-    <img src="{{ 'hero.webp' | asset_url }}" width="2022" height="778" alt=""
-    ><small class="proof">Concept image · Replace before launch</small>
+    {% assign banner = images['jades-banner.webp'] %}
+    {% if banner %}
+      {{ banner | image_url: width: 2022 | image_tag: widths: '900,1300,1600,2022', sizes: '100vw', fetchpriority: 'high' }}
+    {% endif %}
   {%- endif %}
   <div>
     <span class="kicker">Handmade in Toledo, Ohio</span>
@@ -31,9 +33,23 @@
       <a class="under" href="{{ routes.all_products_collection_url }}">View all scents</a>
     </div>
     <div class="grid">
-      {% for item in showcase.products limit: 4 -%}
-        {%- render 'card', item: item -%}
-      {%- endfor %}
+      {% assign shown = 0 %}
+      {% for item in showcase.products %}
+        {% if item.featured_image or section.settings.collection != blank %}
+          {% render 'card', item: item %}
+          {% assign shown = shown | plus: 1 %}
+          {% if shown == 4 %}{% break %}{% endif %}
+        {% endif %}
+      {% endfor %}
+      {% if shown < 4 and section.settings.collection == blank %}
+        {% for item in showcase.products %}
+          {% unless item.featured_image %}
+            {% render 'card', item: item %}
+            {% assign shown = shown | plus: 1 %}
+            {% if shown == 4 %}{% break %}{% endif %}
+          {% endunless %}
+        {% endfor %}
+      {% endif %}
     </div>
   </section>
 {% endif %}
@@ -63,6 +79,18 @@
   {%- else %}
     <div class="monogram"><i>Black Dress</i><small>Toledo, Ohio</small></div>
   {% endif %}
+</section>
+<section class="wrap occasions" id="occasions" aria-label="Custom candles and events">
+  <div>
+    <h2>Custom candles</h2>
+    <p>Turn a favorite photo, a name or a special date into a candle label. Tell us what you’re celebrating, how many candles you’d like and when you need them.</p>
+    <a class="under" href="mailto:{{ settings.email | escape }}?subject=Custom%20candles&amp;body=Occasion%3A%20%0D%0AQuantity%3A%20%0D%0ANeeded%20by%3A%20%0D%0ALabel%20ideas%3A%20">Ask about custom candles</a>
+  </div>
+  <div>
+    <h2>Private event stands</h2>
+    <p>Bring Black Dress Candle Co. to your next gathering. Share your date, venue and guest count so we can check availability for a candle stand at your event.</p>
+    <a class="under" href="mailto:{{ settings.email | escape }}?subject=Private%20event%20stand&amp;body=Event%3A%20%0D%0ADate%20and%20time%3A%20%0D%0AVenue%20and%20city%3A%20%0D%0AGuest%20count%3A%20">Check event availability</a>
+  </div>
 </section>
 {% schema %}
 {

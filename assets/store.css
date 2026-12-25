@@ -497,11 +497,11 @@ dialog h2 {
     background: #1b0c06;
   }
   .campaign img {
-    height: 59%;
-    object-position: 72% center;
+    height: 50%;
+    object-position: 79% center;
   }
   .campaign:has(img):before {
-    background: linear-gradient(0deg, #1b0c06 42%, transparent 68%);
+    background: linear-gradient(0deg, #1b0c06 50%, transparent 55%);
   }
   .campaign h1 {
     font-size: 11vw;
@@ -560,4 +560,26 @@ dialog h2 {
   .search .cta {
     padding: 18px 12px;
   }
+}
+
+.occasions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 3rem 7vw;
+}
+.occasions > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.occasions h2 {
+  font-size: clamp(32px, 3.5vw, 62px);
+  margin: 0;
+}
+.occasions p {
+  max-width: 51ch;
+  margin: 1rem 0 1.5rem;
+}
+.occasions .under {
+  margin-top: auto;
 }
