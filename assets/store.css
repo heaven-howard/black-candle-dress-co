@@ -620,3 +620,25 @@ header nav a { justify-content: center; }
   header nav > :is(a,button) { min-height: 40px; }
   .brand { white-space: normal; }
 }
+
+/* Keep both tins in frame as the banner narrows. */
+.campaign img { object-position: 72% center; }
+@media (min-width: 701px) and (max-width: 1150px) {
+  .campaign { min-height: 42vw; padding: 3vw 5vw; }
+  .campaign h1 { font-size: 5.4vw; margin: 1.5vw 0; }
+  .campaign p { max-width: 38vw; font-size: 16px; margin: 1.5vw 0 2vw; }
+  .campaign .cta { padding: 14px 20px; }
+}
+@media (max-width: 700px) {
+  .campaign:has(img) {
+    background: #27090f;
+    min-height: 0;
+    padding-top: min(80vw, 340px);
+  }
+  .campaign img {
+    height: min(80vw, 340px);
+    object-position: 90% center;
+    mask-image: linear-gradient(black 90%, transparent);
+  }
+  .campaign:has(img):before { background: none; }
+}
