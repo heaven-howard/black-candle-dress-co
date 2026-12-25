@@ -53,7 +53,7 @@ $('filters').innerHTML=['All',...types].map(t=>`<button aria-pressed="${filter==
 $('matches').innerHTML=list.filter(p=>(mode!=='Favorites'||fav.includes(p.id))&&(filter==='All'||filter===p.type)&&[p.name,p.note,p.type].join(' ').toLowerCase().includes(q)).map(p=>`<button class="line" onclick="product(${p.id},[mode,filter,$('query').value])">${photo(p)}<div>${p.name}<p class="fine">${p.note}</p></div>$${p.price}</button>`).join('')||`<p>${mode==='Favorites'&&!fav.length?'Tap the heart on a scent to save it here.':'No scents match that search.'}</p><button class="under" onclick="browse()">Show all scents</button>`
 }
 function quiz(){
-show('Find your scent',`<p>What would you love to walk into?</p>${['A kitchen full of ripe peaches','A garden in full bloom','A quiet lavender spa','A wood-paneled lounge','A bakery on a Sunday morning','A room full of sun-dried linens'].map((x,i)=>`<button class="line" onclick="browse('Your matches',types[${i}])">${x}</button>`).join('')}`)
+show('Find your scent',`<p>What would you love to walk into?</p>${['A kitchen full of ripe peaches','A garden in full bloom','A quiet lavender spa','A wood-paneled lounge','A bakery on a Sunday morning','Warm laundry'].map((x,i)=>`<button class="line" onclick="browse('Your matches',types[${i}])">${x}</button>`).join('')}`)
 }
 function product(i,back=null){
 last=back;let p=list[i]
