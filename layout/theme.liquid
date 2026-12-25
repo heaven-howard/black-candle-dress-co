@@ -63,7 +63,7 @@
       <a href="{{ routes.root_url }}" class="brand">Black Dress<small>Candle Co.</small></a>
       <div>
         <a href="{{ routes.all_products_collection_url }}">All fragrances</a><a href="{{ story_url }}">Our story</a
-        ><a href="{{ routes.root_url }}#care">Candle care</a>
+        >
         {% if shop.customer_accounts_enabled -%}
           <a href="{{ routes.account_url }}">Account &amp; orders</a>
         {%- endif %}
@@ -85,7 +85,7 @@
     <dialog id="menu" aria-label="Navigation">
       <button data-close aria-label="Close">×</button> <a href="{{ routes.all_products_collection_url }}">Shop</a
       ><button data-open="finder">Scent finder</button><button data-open="saved">Favorites</button
-      ><a href="{{ story_url }}">Our story</a><a href="{{ routes.root_url }}#care">Candle care</a>
+      ><a href="{{ story_url }}">Our story</a>
     </dialog>
     <dialog id="saved" aria-label="Favorites">
       <button data-close aria-label="Close">×</button>
