@@ -2,6 +2,20 @@
   {% if collection.handle == 'all' %}
     {% assign profile = current_tags | first | handleize %}
     <h1 class="scent-question">What smells like <i>home?</i></h1>
+    <button class="profile-toggle" type="button" id="filters" aria-controls="profiles" aria-expanded="{% if current_tags %}false{% else %}true{% endif %}" hidden>
+      <span>Filter by scent</span><strong>{% if current_tags %}{{ current_tags.first | escape }}{% else %}All scents{% endif %}</strong>
+    </button>
+    <script>
+      (() => {
+        const toggle = document.getElementById('filters');
+        if (location.hash === '#results') toggle.setAttribute('aria-expanded','false');
+        toggle.hidden = false;
+        document.addEventListener('click', event => {
+          if (event.target.closest('#profiles a') && matchMedia('(max-width: 600px)').matches) toggle.setAttribute('aria-expanded','false');
+        });
+        toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true'));
+      })();
+    </script>
     <nav aria-label="Scent profile" class="profiles" id="profiles">
       <a href="{{ collection.url }}#results"{% unless current_tags %} aria-current="page"{% endunless %}>
         All scents<small>The full collection</small>
@@ -32,11 +46,22 @@
   {{ collection.description }}
   {% paginate collection.products by 48 %}
     <div class="grid">
-      {% for item in collection.products -%}
+      {% assign cards = collection.products %}
+      {% if collection.handle == 'all' %}
+        {% assign cards = cards | sort_natural: 'title' %}
+        {% unless current_tags %}{% if paginate.current_page == 1 %}{% assign show_custom = true %}{% endif %}{% endunless %}
+      {% endif %}
+      {% for item in cards %}
+        {% assign key = item.title | downcase %}
+        {% if show_custom and key > 'custom candles' %}
+          {% render 'custom-card' %}
+          {% assign show_custom = false %}
+        {% endif %}
         {%- render 'card', item: item -%}
       {%- else %}
         <p>No matches right now. <a class="under" href="{{ routes.search_url }}">Search by name</a></p>
       {% endfor %}
+      {% if show_custom %}{% render 'custom-card' %}{% endif %}
     </div>
     {{ paginate | default_pagination }}
   {% endpaginate %}
