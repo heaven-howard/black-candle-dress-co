@@ -1,1 +1,55 @@
-{ "sections": { "home": { "type": "home" } }, "order": ["home"] }
+{
+  "sections": {
+    "home": {
+      "type": "home",
+      "settings": {}
+    },
+    "candle_care": {
+      "type": "candle-faq",
+      "blocks": {
+        "why_wickless": {
+          "type": "question",
+          "settings": {
+            "question": "Why choose wickless candles?",
+            "answer": "<p>Enjoy your favorite fragrances without lighting a wick. Gentle heat melts the scented wax, releasing fragrance into your space without an open flame or smoke from a burning wick.</p>"
+          }
+        },
+        "warm_tin": {
+          "type": "question",
+          "settings": {
+            "question": "How do I warm a wickless candle?",
+            "answer": "<p>Remove the lid and place the tin on a candle warming plate designed for metal candle tins. Follow the warmer’s instructions and let the wax melt gradually. Switch off the warmer and let the tin cool before handling.</p>"
+          }
+        },
+        "wax_square": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use a wax square?",
+            "answer": "<p>Place one wax square in the dish of a compatible electric wax melt warmer. Let the wax melt to release its fragrance. When the scent fades, switch off the warmer, let it cool and remove the wax as directed by the manufacturer.</p>"
+          }
+        },
+        "reuse_wax": {
+          "type": "question",
+          "settings": {
+            "question": "Can I reuse the wax?",
+            "answer": "<p>Yes. Let the wax cool and solidify between uses, then warm it again until the fragrance fades. Never pour melted wax down a drain.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "why_wickless",
+        "warm_tin",
+        "wax_square",
+        "reuse_wax"
+      ],
+      "settings": {
+        "heading": "A few things to know",
+        "safety": "<p>Use warmers on a level, heat-resistant surface, away from children, pets and flammable items. Never leave a warmer running unattended.</p>"
+      }
+    }
+  },
+  "order": [
+    "home",
+    "candle_care"
+  ]
+}

@@ -31,9 +31,6 @@
     </nav>
     <div class="split scent-results" id="results" tabindex="-1">
       <h2>
-        {% if profile == 'masculine' and images['mens-logo.webp'] %}
-          {{ images['mens-logo.webp'] | image_url: width: 140 | image_tag: class: 'mens-mark', alt: '' }}
-        {% endif %}
         {% if profile == 'masculine' %}Men’s collection{% elsif current_tags %}{{ current_tags | join: ', ' | escape }} scents{% else %}All scents{% endif %}
         <span>({{ collection.products_count }})</span>
       </h2>
