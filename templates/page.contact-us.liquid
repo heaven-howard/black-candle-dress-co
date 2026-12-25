@@ -1,0 +1,23 @@
+<section class="narrow custom-request">
+  <h1>{{ page.title | escape }}</h1>
+  {{ page.content }}
+  <div class="contact-direct">
+    <a class="under" href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a>
+    <a class="under" href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}">{{ settings.phone | escape }}</a>
+  </div>
+  {% form 'contact', id: 'ContactUsForm' %}
+    {% if form.posted_successfully? %}
+      <p role="status">{{ 'contact.success' | t }}</p>
+    {% else %}
+      {% if form.errors %}<div role="alert" id="contact-errors">{{ form.errors | default_errors }}</div>{% endif %}
+      <label for="contact-name">{{ 'contact.name' | t }} ({{ 'contact.required' | t }})</label>
+      <input id="contact-name" name="contact[name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}" required>
+      <label for="contact-email">{{ 'contact.email' | t }} ({{ 'contact.required' | t }})</label>
+      <input id="contact-email" name="contact[email]" type="email" autocomplete="email" value="{{ form.email | default: customer.email | escape }}" required{% if form.errors contains 'email' %} aria-invalid="true" aria-describedby="contact-errors"{% endif %}>
+      <label for="contact-message">{{ 'contact.message' | t }} ({{ 'contact.required' | t }})</label>
+      <textarea id="contact-message" name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea>
+      <button class="cta" type="submit">{{ 'contact.send' | t }}</button>
+    {% endif %}
+  {% endform %}
+  <a class="under" href="{{ pages['contact'].url }}">Ask about custom candles</a>
+</section>

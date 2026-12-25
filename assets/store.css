@@ -697,3 +697,24 @@ header nav a { justify-content: center; }
 @media (min-width: 520px) {
   .request-details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 }
+
+/* Compact homepage campaign, with responsive text and photography. */
+@media (min-width: 701px) {
+  .campaign {
+    min-height: clamp(340px, 29.4vw, 588px);
+    padding: 2.2vw 7vw;
+  }
+  .campaign h1 { font-size: clamp(43px, 4.7vw, 92px); margin: 14px 0; }
+  .campaign p { margin: 12px 0 20px; }
+}
+@media (max-width: 700px) {
+  .campaign { min-height: 308px; padding: 20px 6%; }
+  .campaign:has(img) { min-height: 0; padding-top: min(56vw, 238px); }
+  .campaign img { height: min(56vw, 238px); object-position: 90% center; }
+  .campaign h1 { font-size: 9.5vw; margin: 12px 0; }
+  .campaign p { margin: 10px 0 16px; }
+  .campaign .cta { padding: 14px 20px; }
+}
+.occasions { grid-template-columns: 1fr; }
+.contact-direct { margin: 24px 0 32px; }
+.contact-direct a { display: block; width: fit-content; margin: 8px 0; }

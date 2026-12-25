@@ -1,1 +1,13 @@
-{ "general": { "skip": "Skip to content" } }
+{
+  "general": {
+    "skip": "Skip to content"
+  },
+  "contact": {
+    "success": "Thank you! We received your message and will reply by email.",
+    "name": "Your name",
+    "email": "Email",
+    "message": "Message",
+    "required": "required",
+    "send": "Send message"
+  }
+}
