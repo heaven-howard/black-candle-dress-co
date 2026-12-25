@@ -1,7 +1,13 @@
 <section class="wrap">
+  {% assign profile = current_tags | first | handleize %}
+  {% if profile == 'masculine' and images['mens-logo.webp'] %}
+    {{ images['mens-logo.webp'] | image_url: width: 220 | image_tag: class: 'mens-mark', alt: '' }}
+  {% endif %}
   <div class="split">
     <h1>
-      {% if current_tags -%}
+      {% if profile == 'masculine' -%}
+        Men’s collection
+      {%- elsif current_tags -%}
         {{- current_tags | join: ', ' | escape -}}
       {%- elsif collection.handle == 'all' -%}
         All fragrances
@@ -11,9 +17,18 @@
     </h1>
     <button class="under" data-open="finder">Scent finder</button>
   </div>
-  {% if current_tags -%}
+  {% if collection.handle == 'all' %}
+    <nav aria-label="Scent profile" class="profiles">
+      <a href="{{ collection.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>All scents</a>
+      {% assign profiles = 'Masculine,Woody,Fresh,Sweet,Fruity,Floral,Soothing' | split: ',' %}
+      {% for scent in profiles %}
+        {% assign slug = scent | handleize %}
+        <a href="{{ collection.url }}/{{ slug }}"{% if profile == slug %} aria-current="page"{% endif %}>{{ scent }}</a>
+      {% endfor %}
+    </nav>
+  {% elsif current_tags %}
     <a class="under" href="{{ collection.url }}">Clear filter</a>
-  {%- endif %}
+  {% endif %}
   {{ collection.description }}
   {% paginate collection.products by 24 %}
     <div class="grid">

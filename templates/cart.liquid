@@ -15,10 +15,10 @@
             {% for discount in line.line_level_discount_allocations %}
               <p>{{ discount.discount_application.title | escape }} −{{ discount.amount | money }}</p>
             {% endfor %}
-            <a class="under" href="{{ line.url_to_remove }}">Remove</a>
+            <a class="under" href="{{ line.url_to_remove }}" aria-label="Remove {{ line.title | escape }}">Remove</a>
           </div>
           <label
-            >Qty<input
+            >Quantity<input
               type="number"
               name="updates[]"
               min="0"

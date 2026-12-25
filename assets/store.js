@@ -27,10 +27,11 @@ function syncFavorites() {
         : "Save to favorites";
   }
 }
-function photo(url) {
+function photo(url, alt) {
   const img = document.querySelector("#main-photo");
   if (!img || !url) return;
   img.removeAttribute("srcset");
+  img.alt = alt || "";
   img.src = url;
 }
 document.addEventListener("click", (event) => {
@@ -39,7 +40,7 @@ document.addEventListener("click", (event) => {
   if (el.matches("[data-close],dialog a,[data-open]"))
     document.querySelector("dialog[open]")?.close();
   if (el.dataset.open) document.getElementById(el.dataset.open).showModal();
-  if (el.dataset.photo) photo(el.dataset.photo);
+  if (el.dataset.photo) photo(el.dataset.photo, el.dataset.alt);
   const url = el.dataset.save;
   if (url) {
     if (saved[url]) delete saved[url];
@@ -56,7 +57,7 @@ document.querySelector("#variant")?.addEventListener("change", (event) => {
   add.disabled = option.dataset.available !== "true";
   add.textContent = add.disabled ? "Sold out" : "Add to bag";
   document.querySelector("#price").textContent = option.dataset.price;
-  photo(option.dataset.image);
+  photo(option.dataset.image, option.dataset.alt);
   const url = new URL(location.href);
   url.searchParams.set("variant", option.value);
   history.replaceState(null, "", url);

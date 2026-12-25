@@ -14,21 +14,21 @@
       {% if product.images.size > 1 %}
         <div class="thumbs">
           {% for photo in product.images -%}
-            <button data-photo="{{ photo | image_url: width: 1400 }}" aria-label="Product photo {{ forloop.index }}">
+            <button data-alt="{{ photo.alt | default: product.title | escape }}" data-photo="{{ photo | image_url: width: 1400 }}" aria-label="Product photo {{ forloop.index }}">
               {{ photo | image_url: width: 180 | image_tag: loading: 'lazy' }}
             </button>
           {%- endfor %}
         </div>
       {% endif %}
     {% else %}
-      <div class="placeholder">{{ product.title | escape }}</div>
+      <div aria-hidden="true" class="placeholder">{{ product.title | escape }}</div>
     {% endif %}
   </div>
   <div>
     <a class="kicker" href="{{ routes.all_products_collection_url }}">All fragrances</a>
     <h1>{{ product.title | escape }}</h1>
     {% if product.metafields.custom.notes %}
-      <h3>{{ product.metafields.custom.notes.value | escape }}</h3>
+      <p class="scent-name">{{ product.metafields.custom.notes.value | escape }}</p>
     {% endif %}
     <p id="price" aria-live="polite">{{ chosen.price | money_with_currency }}</p>
     {{ product.description }}
@@ -46,7 +46,7 @@
               data-price="{{ variant.price | money_with_currency | escape }}"
               data-available="{{ variant.available }}"
               {% if variant.featured_image %}
-                data-image="{{ variant.featured_image | image_url: width: 1400 }}"
+                data-alt="{{ variant.featured_image.alt | default: product.title | escape }}" data-image="{{ variant.featured_image | image_url: width: 1400 }}"
               {% endif %}
               {% if variant == chosen %}
                 selected

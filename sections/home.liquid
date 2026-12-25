@@ -6,7 +6,7 @@
       | image_tag: widths: '800,1200,1800,2400', sizes: '100vw', fetchpriority: 'high', alt: ''
     }}
   {% else -%}
-    {% assign banner = images['jades-banner.webp'] %}
+    {% assign banner = images['fresh-laundry.webp'] %}
     {% if banner %}
       {{ banner | image_url: width: 2022 | image_tag: widths: '900,1300,1600,2022', sizes: '100vw', fetchpriority: 'high' }}
     {% endif %}
@@ -35,6 +35,7 @@
     <div class="grid">
       {% assign shown = 0 %}
       {% for item in showcase.products %}
+          {% if item.handle == 'jades-kisses' %}{% continue %}{% endif %}
         {% if item.featured_image or section.settings.collection != blank %}
           {% render 'card', item: item %}
           {% assign shown = shown | plus: 1 %}
@@ -43,6 +44,7 @@
       {% endfor %}
       {% if shown < 4 and section.settings.collection == blank %}
         {% for item in showcase.products %}
+          {% if item.handle == 'jades-kisses' %}{% continue %}{% endif %}
           {% unless item.featured_image %}
             {% render 'card', item: item %}
             {% assign shown = shown | plus: 1 %}

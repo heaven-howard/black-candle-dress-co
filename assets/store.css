@@ -40,7 +40,7 @@ textarea {
   display: block;
   width: 100%;
   padding: 13px;
-  border: 1px solid #9f9188;
+  border: 1px solid #74675e;
   background: transparent;
   font: inherit;
   color: inherit;
@@ -149,7 +149,9 @@ h3 {
   letter-spacing: -0.036em;
   margin: 0 0 24px;
 }
-h3 {
+h3,
+.scent-name {
+  font: normal 22px/1.1 Georgia;
   font-size: clamp(22px, 2vw, 32px);
   margin: 0;
 }
@@ -582,4 +584,39 @@ dialog h2 {
 }
 .occasions .under {
   margin-top: auto;
+}
+
+:focus-visible {
+  outline: 3px solid #16100e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+article > a { display: block; }
+article, .product > div, .cart-line > div, .search input { min-width: 0; }
+article, .product, .cart-line, .brand { overflow-wrap: anywhere; }
+header nav > :is(a,button), .under {
+  min-width: 24px;
+  min-height: 24px;
+}
+header nav a { justify-content: center; }
+.profiles {
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 24px;
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+}
+.profiles a { padding: 8px 0; }
+.profiles [aria-current] {
+  font-weight: bold;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.mens-mark { width: 96px; margin-bottom: 18px; }
+@media (max-width: 480px) {
+  .search { flex-wrap: wrap; gap: 0; }
+  header nav { gap: 5px; }
+  header nav > :is(a,button) { min-height: 40px; }
+  .brand { white-space: normal; }
 }

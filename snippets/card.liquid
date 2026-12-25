@@ -7,10 +7,14 @@
         | image_tag: loading: 'lazy', widths: '300,500,850', sizes: '(max-width: 760px) 45vw, 22vw'
       }}
     {% else %}
-      <div class="placeholder">{{ item.title | escape }}</div>
+      <div aria-hidden="true" class="placeholder">{{ item.title | escape }}</div>
     {% endif %}
     <div class="split">
-      <h3>{{ item.title | escape }}</h3>
+      {% if request.page_type == 'index' %}
+        <h3>{{ item.title | escape }}</h3>
+      {% else %}
+        <h2 class="scent-name">{{ item.title | escape }}</h2>
+      {% endif %}
       <span>
         {%- unless item.available -%}
           Sold out
