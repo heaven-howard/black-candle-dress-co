@@ -500,7 +500,7 @@ dialog h2 {
   }
   .campaign img {
     height: 50%;
-    object-position: 79% center;
+    object-position: 89% center;
   }
   .campaign:has(img):before {
     background: linear-gradient(0deg, #1b0c06 50%, transparent 55%);
