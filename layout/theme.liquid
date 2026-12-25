@@ -70,11 +70,10 @@
         {%- endif %}
       </div>
       <div>
-        <a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a
-        ><a href="https://www.facebook.com/p/Black-Dress-Candle-Co-61555888144896/">Facebook</a>
+        <a href="https://www.facebook.com/p/Black-Dress-Candle-Co-61555888144896/">Facebook</a>
       </div>
       <div>
-        <a href="mailto:{{ settings.email | escape }}?subject=Website%20accessibility">Accessibility help</a>
+        <a href="{{ pages['contact-us'].url }}">Accessibility help</a>
         {% for policy in shop.policies -%}
           {%- if policy.body != blank -%}
             <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
