@@ -57,6 +57,12 @@ document.querySelector("#variant")?.addEventListener("change", (event) => {
   add.disabled = option.dataset.available !== "true";
   add.textContent = add.disabled ? "Sold out" : "Add to bag";
   document.querySelector("#price").textContent = option.dataset.price;
+  const description = document.querySelector("#format-description");
+  if (description) {
+    description.textContent = option.dataset.format === "wax square"
+      ? description.dataset.squareCopy
+      : description.dataset.tinCopy;
+  }
   photo(option.dataset.image, option.dataset.alt);
   const url = new URL(location.href);
   url.searchParams.set("variant", option.value);
