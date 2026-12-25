@@ -5,7 +5,7 @@
       | image_url: width: 2400
       | image_tag: widths: '800,1200,1800,2400', sizes: '100vw', fetchpriority: 'high', alt: ''
     }}
-  {% elsif request.design_mode -%}
+  {% else -%}
     <img src="{{ 'hero.webp' | asset_url }}" width="2022" height="778" alt=""
     ><small class="proof">Concept image · Replace before launch</small>
   {%- endif %}
