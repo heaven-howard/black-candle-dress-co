@@ -599,21 +599,36 @@ header nav > :is(a,button), .under {
   min-height: 24px;
 }
 header nav a { justify-content: center; }
+.scent-question { text-align: center; margin-bottom: 32px; }
+.scent-question i { color: var(--wine); }
 .profiles {
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: 24px;
-  border-block: 1px solid var(--line);
-  padding: 10px 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 12px;
 }
-.profiles a { padding: 8px 0; }
-.profiles [aria-current] {
-  font-weight: bold;
-  color: var(--wine);
-  text-decoration: underline;
-  text-underline-offset: 6px;
+.profiles a {
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 16px 8px;
+  border: 1px solid var(--line);
+  font: 23px/1.18 Georgia, serif;
+  text-align: center;
 }
-.mens-mark { width: 96px; margin-bottom: 18px; }
+.profiles small { font: 15px/1.35 Arial, sans-serif; text-transform: none; letter-spacing: normal; }
+.profiles a:hover { border-color: var(--wine); text-decoration: none; background: #f4ebe5; }
+.profiles a[aria-current] { background: var(--wine); color: white; border-color: var(--wine); }
+.scent-results { margin-top: 36px; scroll-margin-top: 24px; }
+.scent-results h2 { font-size: clamp(27px, 2.6vw, 42px); }
+.scent-results span { font: 16px Arial, sans-serif; vertical-align: middle; }
+.mens-mark { display: inline-block; vertical-align: middle; width: 60px; }
+@media (max-width: 850px) {
+  .profiles { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .profiles a { font-size: 21px; padding: 12px 5px; gap: 4px; height: 100%; }
+  .profiles small { font-size: 14px; }
+  .scent-question { margin-bottom: 22px; }
+  .scent-results { margin-top: 24px; }
+}
 @media (max-width: 480px) {
   .search { flex-wrap: wrap; gap: 0; }
   header nav { gap: 5px; }

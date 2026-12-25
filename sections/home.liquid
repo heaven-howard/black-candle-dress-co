@@ -73,7 +73,7 @@
     {% if settings.story -%}
       <a class="under" href="{{ settings.story.url }}">Meet the founder</a>
     {%- else -%}
-      <button class="under" data-open="finder">Find your scent</button>
+      <a class="under" href="{{ routes.all_products_collection_url }}">Find your scent</a>
     {%- endif %}
   </div>
   {% if settings.portrait -%}

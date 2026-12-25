@@ -39,7 +39,6 @@
       <nav aria-label="Main">
         <button data-open="menu" class="mobile" aria-label="Menu">☰</button>
         <a class="desktop" href="{{ routes.all_products_collection_url }}">Shop</a>
-        <button class="desktop" data-open="finder">Scent finder</button>
         <a class="desktop" href="{{ story_url }}">Our story</a>
       </nav>
       <a href="{{ routes.root_url }}" class="brand">Black Dress<small>Candle Co.</small></a>
@@ -86,27 +85,13 @@
     </footer>
     <dialog id="menu" aria-label="Navigation">
       <button data-close aria-label="Close">×</button> <a href="{{ routes.all_products_collection_url }}">Shop</a
-      ><button data-open="finder">Scent finder</button><button data-open="saved">Favorites</button
+      ><button data-open="saved">Favorites</button
       ><a href="{{ story_url }}">Our story</a>
     </dialog>
     <dialog id="saved" aria-label="Favorites">
       <button data-close aria-label="Close">×</button>
       <h2>Favorites</h2>
       <div id="saved-items"></div>
-    </dialog>
-    <dialog id="finder" aria-label="Scent finder">
-      <button data-close aria-label="Close">×</button>
-      <h2>What feels like home?</h2>
-      {% assign moods = 'Fruity|A bowl of ripe peaches,Floral|A garden in bloom,Soothing|A quiet lavender bath,Woody|A cedar-lined study,Sweet|A pie in the oven,Fresh|Warm laundry'
-        | split: ','
-      %}
-      {% for mood in moods -%}
-        {%- assign pair = mood | split: '|' -%}
-        <a href="{{ routes.all_products_collection_url }}/{{ pair.first | handleize }}">
-          {{- pair.last }}
-          <i>{{ pair.first }}</i></a
-        >
-      {%- endfor %}
     </dialog>
   </body>
 </html>

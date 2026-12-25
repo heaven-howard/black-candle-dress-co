@@ -1,36 +1,36 @@
 <section class="wrap">
-  {% assign profile = current_tags | first | handleize %}
-  {% if profile == 'masculine' and images['mens-logo.webp'] %}
-    {{ images['mens-logo.webp'] | image_url: width: 220 | image_tag: class: 'mens-mark', alt: '' }}
-  {% endif %}
-  <div class="split">
-    <h1>
-      {% if profile == 'masculine' -%}
-        Men’s collection
-      {%- elsif current_tags -%}
-        {{- current_tags | join: ', ' | escape -}}
-      {%- elsif collection.handle == 'all' -%}
-        All fragrances
-      {%- else -%}
-        {{- collection.title | escape -}}
-      {%- endif %}
-    </h1>
-    <button class="under" data-open="finder">Scent finder</button>
-  </div>
   {% if collection.handle == 'all' %}
-    <nav aria-label="Scent profile" class="profiles">
-      <a href="{{ collection.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>All scents</a>
-      {% assign profiles = 'Masculine,Woody,Fresh,Sweet,Fruity,Floral,Soothing' | split: ',' %}
+    {% assign profile = current_tags | first | handleize %}
+    <h1 class="scent-question">What smells like <i>home?</i></h1>
+    <nav aria-label="Scent profile" class="profiles" id="profiles">
+      <a href="{{ collection.url }}#results"{% unless current_tags %} aria-current="page"{% endunless %}>
+        All scents<small>The full collection</small>
+      </a>
+      {% assign profiles = 'Sweet|A pie in the oven;Fresh|Warm, clean laundry;Fruity|A bowl of ripe peaches;Floral|A garden in bloom;Soothing|A quiet lavender bath;Woody|A cedar-lined study;Masculine|A hint of cologne' | split: ';' %}
       {% for scent in profiles %}
-        {% assign slug = scent | handleize %}
-        <a href="{{ collection.url }}/{{ slug }}"{% if profile == slug %} aria-current="page"{% endif %}>{{ scent }}</a>
+        {% assign pair = scent | split: '|' %}
+        {% assign slug = pair.first | handleize %}
+        <a href="{{ collection.url }}/{{ slug }}#results"{% if profile == slug %} aria-current="page"{% endif %}>
+          {{ pair.first | escape }}<small>{{ pair.last | escape }}</small>
+        </a>
       {% endfor %}
     </nav>
-  {% elsif current_tags %}
-    <a class="under" href="{{ collection.url }}">Clear filter</a>
+    <div class="split scent-results" id="results" tabindex="-1">
+      <h2>
+        {% if profile == 'masculine' and images['mens-logo.webp'] %}
+          {{ images['mens-logo.webp'] | image_url: width: 140 | image_tag: class: 'mens-mark', alt: '' }}
+        {% endif %}
+        {% if profile == 'masculine' %}Men’s collection{% elsif current_tags %}{{ current_tags | join: ', ' | escape }} scents{% else %}All scents{% endif %}
+        <span>({{ collection.products_count }})</span>
+      </h2>
+      {% if current_tags %}<a class="under" href="{{ collection.url }}">View all scents</a>{% endif %}
+    </div>
+  {% else %}
+    <h1>{% if current_tags %}{{ current_tags | join: ', ' | escape }}{% else %}{{ collection.title | escape }}{% endif %}</h1>
+    {% if current_tags %}<a class="under" href="{{ collection.url }}">Clear filter</a>{% endif %}
   {% endif %}
   {{ collection.description }}
-  {% paginate collection.products by 24 %}
+  {% paginate collection.products by 48 %}
     <div class="grid">
       {% for item in collection.products -%}
         {%- render 'card', item: item -%}
