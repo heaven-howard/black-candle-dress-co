@@ -657,3 +657,13 @@ header nav a { justify-content: center; }
   }
   .campaign:has(img):before { background: none; }
 }
+
+@media (max-width: 600px) {
+  .wrap:has(> .scent-question) { padding-top: 24px; }
+  .scent-question { margin-bottom: 16px; }
+  .profiles { gap: 6px; }
+  .profiles a { font-size: 18px; padding: 7px 4px; gap: 2px; min-height: 48px; }
+  .profiles small { font-size: 13px; margin-top: 0; }
+  .scent-results { margin-top: 18px; }
+  .scent-results ~ .grid { margin-top: 16px; }
+}
