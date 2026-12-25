@@ -1,0 +1,199 @@
+{
+  "updated": "2026-12-25",
+  "note": "Shopify product media is managed in the Shopify admin. These assets are backups; the active storefront uses Shopify CDN images. Generated product photographs represent wickless tins, not wax squares.",
+  "banner": {
+    "shopifyFile": "heavenly-burgundy-wide.png",
+    "backup": "assets/heavenly-burgundy-wide.jpg"
+  },
+  "products": [
+    {
+      "handle": "babe",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605240042",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/babe-home.jpg?v=1798227356",
+      "backup": "assets/babe-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571357930"
+    },
+    {
+      "handle": "baby-cakes",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604388074",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/baby-cakes-home.jpg?v=1798227210",
+      "backup": "assets/baby-cakes-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571194090"
+    },
+    {
+      "handle": "banana-nut-bread",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604420842",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/banana-nut-bread-home.jpg?v=1798227210",
+      "backup": "assets/banana-nut-bread-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367291650282"
+    },
+    {
+      "handle": "bobo",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605272810",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/bobo-home.jpg?v=1798227356",
+      "backup": "assets/bobo-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571390698"
+    },
+    {
+      "handle": "campfire",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604617450",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/campfire-home.jpg?v=1798227210",
+      "backup": "assets/campfire-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367579975914"
+    },
+    {
+      "handle": "delightful",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605797098",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/delightful-home.jpg?v=1798227434",
+      "backup": "assets/delightful-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571259626"
+    },
+    {
+      "handle": "fall-is-here",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604846826",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/fall-is-here-home.jpg?v=1798227279",
+      "backup": "assets/fall-is-here-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367580008682"
+    },
+    {
+      "handle": "fresh",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605829866",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/fresh-home.jpg?v=1798227434",
+      "backup": "assets/fresh-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367291781354"
+    },
+    {
+      "handle": "girls-trip",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605993706",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/girls-trip-home.jpg?v=1798227434",
+      "backup": "assets/girls-trip-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571521770"
+    },
+    {
+      "handle": "harlem-nights",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605305578",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/harlem-nights-home.jpg?v=1798227356",
+      "backup": "assets/harlem-nights-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571423466"
+    },
+    {
+      "handle": "heavenly",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604355306",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/heavenly-home.jpg?v=1798227210",
+      "backup": "assets/heavenly-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367291683050"
+    },
+    {
+      "handle": "her",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367606026474",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/her-home.jpg?v=1798227434",
+      "backup": "assets/her-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571554538"
+    },
+    {
+      "handle": "him",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605338346",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/him-home.jpg?v=1798227356",
+      "backup": "assets/him-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571128554"
+    },
+    {
+      "handle": "honey",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604453610",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/honey-home.jpg?v=1798227211",
+      "backup": "assets/honey-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367291715818"
+    },
+    {
+      "handle": "jades-kisses",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605174506",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/jades-kisses-home.jpg?v=1798227356",
+      "backup": "assets/jades-kisses-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367291617514"
+    },
+    {
+      "handle": "joy",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605207274",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/joy-home.jpg?v=1798227356",
+      "backup": "assets/joy-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571161322"
+    },
+    {
+      "handle": "lavender",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605895402",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/lavender-home.jpg?v=1798227434",
+      "backup": "assets/lavender-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571095786"
+    },
+    {
+      "handle": "lavender-and-vanilla",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605928170",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/lavender-and-vanilla-home.jpg?v=1798227434",
+      "backup": "assets/lavender-and-vanilla-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367291814122"
+    },
+    {
+      "handle": "love",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604584682",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/love-home.jpg?v=1798227210",
+      "backup": "assets/love-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571587306"
+    },
+    {
+      "handle": "mannie",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604551914",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/mannie-home.jpg?v=1798227210",
+      "backup": "assets/mannie-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571489002"
+    },
+    {
+      "handle": "my-brother",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604519146",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/my-brother-home.jpg?v=1798227210",
+      "backup": "assets/my-brother-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571456234"
+    },
+    {
+      "handle": "nana-baby",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605862634",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/nana-baby-home.jpg?v=1798227434",
+      "backup": "assets/nana-baby-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571292394"
+    },
+    {
+      "handle": "peppermint-and-eucalyptus",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605960938",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/peppermint-and-eucalyptus-home.jpg?v=1798227434",
+      "backup": "assets/peppermint-and-eucalyptus-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571325162"
+    },
+    {
+      "handle": "pina-cilantro-breeze",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605764330",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/pina-cilantro-breeze-home.jpg?v=1798227434",
+      "backup": "assets/pina-cilantro-breeze-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367291748586"
+    },
+    {
+      "handle": "raspberry-passion",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604486378",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/raspberry-passion-home.jpg?v=1798227210",
+      "backup": "assets/raspberry-passion-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367571226858"
+    },
+    {
+      "handle": "sarah-smile",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367605141738",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/sarah-smile-home.jpg?v=1798227356",
+      "backup": "assets/sarah-smile-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367291584746"
+    },
+    {
+      "handle": "tea-time",
+      "shopifyMediaId": "gid://shopify/MediaImage/35367604879594",
+      "cdnUrl": "https://cdn.shopify.com/s/files/1/0725/6594/8650/files/tea-time-home.jpg?v=1798227279",
+      "backup": "assets/tea-time-home.jpg",
+      "previousMediaId": "gid://shopify/MediaImage/35367580041450"
+    }
+  ]
+}
